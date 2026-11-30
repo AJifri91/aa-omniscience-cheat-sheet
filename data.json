@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-11-24T14:51:58.868796Z",
-  "modelCount": 30,
+  "updatedAt": "2026-11-30T15:26:39.368369Z",
+  "modelCount": 31,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -145,6 +145,23 @@
       "hallucinationRate": 55.43,
       "standardPercent": 70.18,
       "profile": "Strong knowledge, with meaningful hallucination risk on misses."
+    },
+    {
+      "model": "Step 5",
+      "releaseKey": "step-5",
+      "creatorSlug": "stepfun",
+      "reasoningRank": 0,
+      "releaseDate": "2026-11-30",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/step-5",
+      "correct": 50.13,
+      "incorrect": 18.0,
+      "partialAbstain": 31.87,
+      "accuracy": 50.13,
+      "omniscienceIndex": 32.13,
+      "hallucinationRate": 36.1,
+      "standardPercent": 66.07,
+      "profile": "Well calibrated: solid knowledge and relatively honest abstention."
     },
     {
       "model": "Grok 4.7 (xhigh)",
@@ -323,7 +340,7 @@
       "reasoningRank": 0,
       "releaseDate": "2026-09-18",
       "chartDefaultSelected": false,
-      "detailsUrl": "https://artificialanalysis.ai/models/step-5",
+      "detailsUrl": "https://artificialanalysis.ai/models/step-5-preview",
       "correct": 36.37,
       "incorrect": 19.93,
       "partialAbstain": 43.7,

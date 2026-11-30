@@ -24,6 +24,7 @@
     "muse-wonder",
     "muse-wonder-full",
     "qwen4-max",
+    "step-5",
     "tencent-hy4"
   ],
   "seenBenchmarkReleases": [
@@ -289,6 +290,7 @@
     "mercury-2-5",
     "mi-dm-k-2-5-pro-dec28",
     "midm-250-pro-rsnsft",
+    "midm-k-3-0-pro",
     "mimo-v2-0206",
     "mimo-v2-5-0424",
     "mimo-v2-5-pro",
@@ -448,6 +450,7 @@
     "step-3-5-flash",
     "step-3-5-flash-0202",
     "step-3-7-flash",
+    "step-5",
     "step-5-preview",
     "step3-vl-10b",
     "tencent-hy4",
@@ -491,6 +494,7 @@
     "ling-3-2-air",
     "ling-3-2-air-rc1",
     "mercury-2-5",
+    "midm-k-3-0-pro",
     "mimo-v2-6-flash",
     "mimo-v2-6-pro",
     "minimax-m3-1-flash",
@@ -510,6 +514,7 @@
     "solar-mini4",
     "solar-pro-4",
     "solar-pro-4-2026-09-18",
+    "step-5",
     "tencent-hy4"
   ]
 }
