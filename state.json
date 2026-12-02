@@ -33,6 +33,7 @@
     "agnes-2-5-pro-beta",
     "agnes-2-5-pro-theta",
     "agnes-3-0-flash",
+    "amazon-ergo",
     "apertus-70b-instruct",
     "apertus-8b-instruct",
     "apodex-1-1",
@@ -461,6 +462,7 @@
   ],
   "trackedNewReleases": [
     "agnes-2-5-pro-theta",
+    "amazon-ergo",
     "claude-fable-5-2",
     "claude-haiku-5-5",
     "claude-opus-5-5",
