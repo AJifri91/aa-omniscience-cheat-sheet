@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-02T07:58:28.455216Z",
-  "modelCount": 31,
+  "updatedAt": "2026-12-03T12:36:52.997266Z",
+  "modelCount": 32,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -535,6 +535,23 @@
       "omniscienceIndex": -8.27,
       "hallucinationRate": 79.35,
       "standardPercent": 45.87,
+      "profile": "Negative reliability: more confidently wrong answers than correct answers."
+    },
+    {
+      "model": "Tencent Hy4 Flash",
+      "releaseKey": "tencent-hy4-flash",
+      "creatorSlug": "tencent",
+      "reasoningRank": 40,
+      "releaseDate": "2026-11-16",
+      "chartDefaultSelected": false,
+      "detailsUrl": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "correct": 35.2,
+      "incorrect": 59.87,
+      "partialAbstain": 4.93,
+      "accuracy": 35.2,
+      "omniscienceIndex": -24.67,
+      "hallucinationRate": 92.39,
+      "standardPercent": 37.67,
       "profile": "Negative reliability: more confidently wrong answers than correct answers."
     }
   ]

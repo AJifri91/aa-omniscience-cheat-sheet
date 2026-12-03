@@ -25,7 +25,8 @@
     "muse-wonder-full",
     "qwen4-max",
     "step-5",
-    "tencent-hy4"
+    "tencent-hy4",
+    "tencent-hy4-flash"
   ],
   "seenBenchmarkReleases": [
     "a-x-k2",
@@ -455,6 +456,7 @@
     "step-5-preview",
     "step3-vl-10b",
     "tencent-hy4",
+    "tencent-hy4-flash",
     "tiny-aya-global",
     "tri-21b-think-preview",
     "tri-21b-think-v0-5",
@@ -517,6 +519,7 @@
     "solar-pro-4",
     "solar-pro-4-2026-09-18",
     "step-5",
-    "tencent-hy4"
+    "tencent-hy4",
+    "tencent-hy4-flash"
   ]
 }
