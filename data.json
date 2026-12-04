@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-03T12:36:52.997266Z",
-  "modelCount": 32,
+  "updatedAt": "2026-12-04T19:03:23.560963Z",
+  "modelCount": 33,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -351,6 +351,23 @@
       "profile": "Conservative and well calibrated, though factual coverage is more limited."
     },
     {
+      "model": "MiniMax-M4",
+      "releaseKey": "minimax-m4",
+      "creatorSlug": "minimax",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-03",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/minimax-m4",
+      "correct": 40.97,
+      "incorrect": 24.57,
+      "partialAbstain": 34.47,
+      "accuracy": 40.97,
+      "omniscienceIndex": 16.4,
+      "hallucinationRate": 41.61,
+      "standardPercent": 58.2,
+      "profile": "Positive reliability, but mistakes remain frequent when uncertain."
+    },
+    {
       "model": "Claude Haiku 5.5 (max)",
       "releaseKey": "claude-haiku-5-5",
       "creatorSlug": "anthropic",
@@ -475,7 +492,7 @@
       "creatorSlug": "xiaomi",
       "reasoningRank": 0,
       "releaseDate": "2026-09-21",
-      "chartDefaultSelected": true,
+      "chartDefaultSelected": false,
       "detailsUrl": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
       "correct": 34.8,
       "incorrect": 39.27,
