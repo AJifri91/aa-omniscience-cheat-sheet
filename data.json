@@ -1,6 +1,6 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-04T19:03:23.560963Z",
+  "updatedAt": "2026-12-08T05:01:03.989468Z",
   "modelCount": 33,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
@@ -351,7 +351,7 @@
       "profile": "Conservative and well calibrated, though factual coverage is more limited."
     },
     {
-      "model": "MiniMax-M4",
+      "model": "MiniMax-M4 (max)",
       "releaseKey": "minimax-m4",
       "creatorSlug": "minimax",
       "reasoningRank": 60,
