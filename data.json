@@ -1,6 +1,6 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-08T05:01:03.989468Z",
+  "updatedAt": "2026-12-09T06:44:14.425910Z",
   "modelCount": 33,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
@@ -152,7 +152,7 @@
       "creatorSlug": "stepfun",
       "reasoningRank": 0,
       "releaseDate": "2026-11-30",
-      "chartDefaultSelected": true,
+      "chartDefaultSelected": false,
       "detailsUrl": "https://artificialanalysis.ai/models/step-5",
       "correct": 50.13,
       "incorrect": 18.0,
