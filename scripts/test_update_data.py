@@ -216,7 +216,7 @@ class BuildTests(unittest.TestCase):
     config = TEST_CONFIG
 
     def records(self, count=16):
-        records, _ = aa_source.load_records(fake_aa.FakeFetcher(fake_aa.site(fake_aa.standard_feed(count))))
+        records, _ = aa_source.load_records(fake_aa.FakeFetcher(fake_aa.api_site(fake_aa.standard_feed(count))))
         return records
 
     def test_metrics_are_derived_from_records(self):
@@ -261,7 +261,7 @@ class CommandLineTests(unittest.TestCase):
         self.root.mkdir()
         Path(self.root, "config.json").write_text(json.dumps(TEST_CONFIG))
         self.snapshot = Path(self.tmp.name, "snapshot")
-        self.save_site(fake_aa.site())
+        self.save_site(fake_aa.api_site())
         patcher = mock.patch.object(update_data, "ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -317,13 +317,13 @@ class CommandLineTests(unittest.TestCase):
         state = {"admittedNewReleases": [], "seenBenchmarkReleases": [], "trackedNewReleases": []}
         Path(self.root, "data.json").write_text(json.dumps({"models": []}))
         Path(self.root, "state.json").write_text(json.dumps(state))
-        self.save_site(fake_aa.site(fake_aa.standard_feed(20)))
+        self.save_site(fake_aa.api_site(fake_aa.standard_feed(20)))
         self.assertEqual(self.run_main()[0], 0)
         published_before = self.read("data.json")
         self.assertEqual(published_before["modelCount"], 20)
         feed = fake_aa.standard_feed(20)
         feed["models"] = feed["models"][:16] + feed["models"][20:]  # four models vanish
-        self.save_site(fake_aa.site(feed))
+        self.save_site(fake_aa.api_site(feed))
         failure_dir = Path(self.tmp.name, "failure")
         code, _, err = self.run_main("--snapshot-dir", str(failure_dir))
         self.assertEqual(code, 1)
@@ -331,7 +331,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(self.read("data.json"), published_before)
         report = json.loads(Path(failure_dir, "index.json").read_text())
         self.assertEqual(report["result"], "failed")
-        self.assertEqual(len(report["files"]), 2)
+        self.assertEqual(list(report["files"]), [fake_aa.API_URL])
         code, _, err = self.run_main("--allow-large-changes")
         self.assertEqual(code, 0, err)
         self.assertEqual(self.read("data.json")["modelCount"], 16)

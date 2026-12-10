@@ -4,7 +4,16 @@ Everything that depends on *how AA serves its website* lives in this module.
 The rest of the updater only sees the validated records returned by
 `load_records()`. When AA changes its site, this is the one file to fix.
 
-How AA serves the data (verified November 2026):
+How AA serves the data (verified 10 December 2026):
+
+* The page's browser code loads a plain JSON API, `/api/evaluations/omniscience/models`:
+  a list of model rows, each with `slug`, `shortName`, `release`, `creator`,
+  `releaseDate`, `effort`, `chartDefaultSelected`, `score` (the Omniscience
+  Index, -100 to 100), `accuracy` and `hallucinationRate` (both 0 to 1).
+  `normalize_feed()` maps these onto the legacy field names below, so the
+  rest of the updater is unchanged. This is the primary source.
+
+Legacy layout (November 2026; still tried if the API fails, in case AA reverts):
 
 * The evaluation page is a Next.js App Router page. Its data streams in
   `self.__next_f.push([1, "<chunk>"])` script calls. Joined together, the
@@ -43,6 +52,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 SOURCE_URL = "https://artificialanalysis.ai/evaluations/omniscience"
 SITE = "https://artificialanalysis.ai"
+API_PATH = "/api/evaluations/omniscience/models"
+API_URL = SITE + API_PATH
 USER_AGENT = "Mozilla/5.0 AA-Omniscience-Cheat-Sheet/1.0"
 PAGE_TIMEOUT = 45
 FEED_TIMEOUT = 60
@@ -449,6 +460,34 @@ def decode_feed(raw, key=None):
         raise SourceError(f"The model feed is not valid JSON ({exc}).") from exc
 
 
+def normalize_feed(feed):
+    """Return `{"models": [...]}` with legacy field names, whichever layout AA served.
+
+    The JSON API (December 2026) is a bare list whose rows carry `score`,
+    `accuracy` and `hallucinationRate` at the top level. Those rows get
+    `omniscience` and `omniscienceBreakdown` copies so `scored_rows()` checks
+    both layouts with the same contract. A row whose `score` is null is left
+    unscored. Anything that is neither a list nor `{"models": [...]}` is passed
+    through unchanged, and `scored_rows()` reports its shape.
+    """
+    if isinstance(feed, list):
+        rows = feed
+    elif isinstance(feed, dict) and isinstance(feed.get("models"), list):
+        rows = feed["models"]
+    else:
+        return feed
+    normalized = []
+    for row in rows:
+        if isinstance(row, dict) and "omniscience" not in row and "score" in row:
+            row = dict(row)
+            row["omniscience"] = row["score"]
+            row["omniscienceBreakdown"] = (None if row["score"] is None else
+                                           {"accuracy": row.get("accuracy"),
+                                            "hallucinationRate": row.get("hallucinationRate")})
+        normalized.append(row)
+    return {"models": normalized}
+
+
 def _number(value):
     return isinstance(value, Real) and not isinstance(value, bool)
 
@@ -558,35 +597,59 @@ def reasoning_rank(row, meta):
 # Entry point
 # --------------------------------------------------------------------------
 
+def _rows_from_api(fetcher):
+    """Primary source: AA's plain JSON API. Rows carry their own identity."""
+    feed = normalize_feed(decode_feed(fetcher.get(API_URL, timeout=FEED_TIMEOUT)))
+    rows = scored_rows(feed)
+    return rows, {}, {"feedSource": "api", "feedPath": API_PATH,
+                      "feedRows": len(feed["models"]), "scoredRows": len(rows)}
+
+
+def _rows_from_page(fetcher):
+    """Legacy source: the page's manifest, then the encrypted feed it points to."""
+    page = fetcher.get(SOURCE_URL, timeout=PAGE_TIMEOUT)
+    objects, stats = page_objects(page)
+    identities = page_identities(objects)
+    manifests = find_manifests(objects)
+    stats.update(feedSource="page", pageObjects=len(objects), pageIdentities=len(identities),
+                 manifests=len(manifests))
+    if not manifests:
+        raise SourceError("No model-feed manifest was found in the page. AA has likely moved or "
+                          "renamed it; never fall back to the page's default chart selection, "
+                          "which silently omits new models.")
+    problems = []
+    for manifest in manifests:
+        try:
+            feed = normalize_feed(decode_feed(fetcher.get(SITE + manifest["path"], timeout=FEED_TIMEOUT),
+                                              manifest.get("key")))
+            rows = scored_rows(feed)
+            stats.update(feedPath=manifest["path"], feedRows=len(feed["models"]), scoredRows=len(rows))
+            return rows, identities, stats
+        except SourceError as exc:
+            problems.append(f"{manifest['path']}: {exc}")
+    raise SourceError("No usable model feed: " + " | ".join(problems))
+
+
 def load_records(fetcher, previous_models=(), minimum_records=15):
-    """Fetch AA's page and feed and return (validated model records, stats).
+    """Fetch AA's model data and return (validated model records, stats).
+
+    Tries the JSON API first and the legacy page feed second; fails closed
+    (naming both errors) if neither yields valid rows.
 
     Each record is a plain dict with: slug, name, releaseKey, creatorSlug,
     reasoningRank, releaseDate, chartDefaultSelected, accuracy (0-1),
     hallucinationRate (0-1) and omniscience (-100 to 100).
     """
-    page = fetcher.get(SOURCE_URL, timeout=PAGE_TIMEOUT)
-    objects, stats = page_objects(page)
-    identities = page_identities(objects)
-    manifests = find_manifests(objects)
-    stats.update(pageObjects=len(objects), pageIdentities=len(identities), manifests=len(manifests))
-    if not manifests:
-        raise SourceError("No model-feed manifest was found in the page. AA has likely moved or "
-                          "renamed it; never fall back to the page's default chart selection, "
-                          "which silently omits new models.")
-
-    problems, rows = [], None
-    for manifest in manifests:
-        url = SITE + manifest["path"]
+    try:
+        rows, identities, stats = _rows_from_api(fetcher)
+    except SourceError as api_error:
         try:
-            feed = decode_feed(fetcher.get(url, timeout=FEED_TIMEOUT), manifest.get("key"))
-            rows = scored_rows(feed)
-            stats.update(feedPath=manifest["path"], feedRows=len(feed["models"]), scoredRows=len(rows))
-            break
-        except SourceError as exc:
-            problems.append(f"{manifest['path']}: {exc}")
-    if rows is None:
-        raise SourceError("No usable model feed: " + " | ".join(problems))
+            rows, identities, stats = _rows_from_page(fetcher)
+        except SourceError as page_error:
+            raise SourceError(f"The JSON API failed ({API_PATH}: {api_error}) and so did the "
+                              f"legacy page feed ({page_error})") from page_error
+        stats["apiError"] = str(api_error)
+        print(f"AA's JSON API failed ({api_error}); used the legacy page feed instead.")
 
     previous_by_slug = {
         prior["detailsUrl"].rsplit("/", 1)[-1]: prior

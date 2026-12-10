@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 import aa_source
 import fake_aa
 from aa_source import (SourceError, decode_feed, find_manifests, flight_rows, http_get, load_records,
-                       model_metadata, page_identities, page_objects, scored_rows)
+                       model_metadata, normalize_feed, page_identities, page_objects, scored_rows)
 
 PAGE_URL = aa_source.SOURCE_URL
 FEED_URL = "https://artificialanalysis.ai" + fake_aa.FEED_PATH
@@ -213,7 +213,78 @@ class RetryTests(unittest.TestCase):
             http_get("https://x", timeout=1, opener=open_, sleep=lambda _: None)
 
 
+class JsonApiTests(unittest.TestCase):
+    """AA's December 2026 layout: a plain JSON API, no manifest in the page."""
+
+    def test_api_alone_produces_validated_records_without_fetching_the_page(self):
+        fetcher = fake_aa.FakeFetcher(fake_aa.api_site())
+        records, stats = load_records(fetcher)
+        self.assertEqual(len(records), 16)
+        self.assertEqual(set(fetcher.responses), {fake_aa.API_URL})
+        self.assertEqual(stats["feedSource"], "api")
+        self.assertEqual(stats["scoredRows"], 16)
+        self.assertEqual(stats["feedRows"], 17)
+        first = records[0]
+        self.assertEqual((first["slug"], first["name"], first["releaseKey"], first["creatorSlug"]),
+                         ("model-0", "Model 0 (high)", "model-0", "lab0"))
+        self.assertEqual(first["reasoningRank"], 40)  # the API's effort level, as AA serves it
+
+    def test_api_and_legacy_layouts_give_the_same_scores_and_identities(self):
+        legacy, _ = load_records(fake_aa.FakeFetcher(fake_aa.site()))
+        api, _ = load_records(fake_aa.FakeFetcher(fake_aa.api_site()))
+        strip = lambda records: [{k: v for k, v in r.items() if k != "reasoningRank"} for r in records]
+        self.assertEqual(strip(api), strip(legacy))
+
+    def test_api_wins_when_both_layouts_are_available(self):
+        fetcher = fake_aa.FakeFetcher({**fake_aa.site(), **fake_aa.api_site()})
+        _, stats = load_records(fetcher)
+        self.assertEqual(stats["feedSource"], "api")
+        self.assertNotIn(PAGE_URL, fetcher.responses)
+
+    def test_null_scores_are_unscored_not_errors(self):
+        rows = normalize_feed([{"slug": "x", "score": None, "accuracy": None}])["models"]
+        self.assertIsNone(rows[0]["omniscienceBreakdown"])
+        self.assertEqual(scored_rows({"models": rows}), [])
+
+    def test_bad_api_values_name_the_model_and_field(self):
+        rows = [fake_aa.api_row(row) for row in fake_aa.standard_feed(2)["models"]]
+        rows[1]["accuracy"] = "58%"
+        with self.assertRaisesRegex(SourceError, r"'model-1'.*accuracy must be a number from 0 to 1"):
+            scored_rows(normalize_feed(rows))
+
+    def test_broken_api_falls_back_to_the_legacy_page(self):
+        responses = {**fake_aa.site(), fake_aa.API_URL: b'{"error": "maintenance"}'}
+        with mock.patch("builtins.print"):
+            records, stats = load_records(fake_aa.FakeFetcher(responses))
+        self.assertEqual(len(records), 16)
+        self.assertEqual(stats["feedSource"], "page")
+        self.assertIn("no 'models' list", stats["apiError"])
+
+    def test_both_sources_failing_names_both_errors(self):
+        responses = {PAGE_URL: fake_aa.page(fake_aa.flight([], [], {"path": "/elsewhere"}))}
+        with self.assertRaises(SourceError) as caught:
+            load_records(fake_aa.FakeFetcher(responses))
+        message = str(caught.exception)
+        self.assertIn(aa_source.API_PATH + ": " + fake_aa.API_URL + " returned HTTP 404", message)
+        self.assertIn("No model-feed manifest", message)
+
+    def test_api_snapshot_round_trip_replays_the_same_records(self):
+        fetcher = fake_aa.FakeFetcher(fake_aa.api_site())
+        records, _ = load_records(fetcher)
+        with tempfile.TemporaryDirectory() as tmp:
+            aa_source.save_snapshot(fetcher, tmp, {"result": "ok"})
+            replayed, _ = load_records(aa_source.SnapshotFetcher(tmp))
+        self.assertEqual(replayed, records)
+
+
 class LoadRecordsTests(unittest.TestCase):
+    """The legacy layout (November 2026), still used if the JSON API fails."""
+
+    def setUp(self):
+        patcher = mock.patch("builtins.print")  # keep "API failed, used the page" notices quiet
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_full_fake_site_produces_validated_records(self):
         fetcher = fake_aa.FakeFetcher(fake_aa.site())
         records, stats = load_records(fetcher)
