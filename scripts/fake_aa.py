@@ -1,6 +1,7 @@
 """A small, structure-faithful imitation of AA's page and feed, for tests.
 
-The layout mirrors what AA served in November 2026 (see aa_source.py):
+`api_site()` mirrors the plain JSON API AA has served since December 2026.
+`site()` mirrors the legacy layout AA served in November 2026 (see aa_source.py):
 Next.js push chunks split at arbitrary points, module-import ("I") rows, a
 length-prefixed text ("T") row containing newlines and multi-byte characters,
 and JSON rows whose component props hold `modelsAndReleases` and `manifest`.
@@ -119,6 +120,40 @@ def site(feed=None, *, key=TEST_KEY, layout="hashed-nonce", manifest_prop="manif
             page(flight(releases, variants, manifest, manifest_prop=manifest_prop)),
         "https://artificialanalysis.ai" + FEED_PATH: encrypt(feed, key=key, layout=layout),
     }
+
+
+API_URL = "https://artificialanalysis.ai/api/evaluations/omniscience/models"
+EFFORT_LEVELS = {"minimal": 10, "low": 20, "medium": 30, "high": 40, "xhigh": 50, "max": 60}
+
+
+def api_row(row):
+    """Convert one legacy feed row to the JSON API layout AA served from December 2026.
+
+    Scores move to the top level (`score` = OI, `accuracy`, `hallucinationRate`),
+    `omniscience`/`omniscienceBreakdown` disappear, and effort is an object
+    whose level is 10-60.
+    """
+    converted = {key: value for key, value in row.items()
+                 if key not in ("omniscience", "omniscienceBreakdown")}
+    breakdown = row.get("omniscienceBreakdown") or {}
+    converted.update(score=row.get("omniscience"), accuracy=breakdown.get("accuracy"),
+                     hallucinationRate=breakdown.get("hallucinationRate"),
+                     attemptRate=breakdown.get("attemptRate"),
+                     totalsByQuestionSet=None, previousVersionTotals=None)
+    note = next((word for word in EFFORT_LEVELS if f"({word})" in (row.get("name") or "")), None)
+    converted["effort"] = ({"slug": note, "label": note, "level": EFFORT_LEVELS[note]}
+                           if note else None)
+    return converted
+
+
+def api_site(feed=None):
+    """Return {url: bytes} for AA as served from December 2026: the JSON API only.
+
+    The page no longer embeds a manifest, so it is left out; a fetch of it
+    would fail, which proves the API path never needs the page.
+    """
+    feed = feed if feed is not None else standard_feed()
+    return {API_URL: json.dumps([api_row(row) for row in feed["models"]]).encode("utf-8")}
 
 
 class FakeFetcher:

@@ -25,7 +25,7 @@ No AI is involved: it is plain Python running on a schedule.
 ```
 GitHub Actions, 4× a day (.github/workflows/update-data.yml)
 └─ scripts/update_data.py
-   ├─ aa_source.py     reads AA's page → finds the feed manifest → decrypts the feed → validated records
+   ├─ aa_source.py     reads AA's JSON API (legacy page feed as fallback) → validated records
    ├─ metrics          derives c, i, p+a, OI, HR, Standard %, Profile (with a consistency check)
    ├─ admission rules  which models are shown (config.json)
    ├─ sanity guard     blocks suspicious mass changes (config.json)
@@ -41,7 +41,7 @@ GitHub Actions, 4× a day (.github/workflows/update-data.yml)
 | `config.json` | Admission thresholds, grandfathered releases and sanity-guard limits. |
 | `scripts/aa_source.py` | **The only code that knows how AA serves its data.** Fix this file when AA changes its site. |
 | `scripts/update_data.py` | Metrics, admission rules, guard, state handling and the command line. |
-| `scripts/fake_aa.py` | A small imitation of AA's page and feed layout, used by the tests. |
+| `scripts/fake_aa.py` | A small imitation of AA's JSON API and its older page/feed layout, used by the tests. |
 | `scripts/test_*.py` | Unit tests (run in CI and before every scheduled update). |
 
 ## Which models are shown
@@ -64,7 +64,7 @@ The updater **fails closed**: if anything looks wrong, it changes nothing and th
 
 ## When AA changes its site
 
-1. Open the failure issue. Errors name what broke, for example `models[12] ('gpt-x'): omniscienceBreakdown.accuracy must be a number from 0 to 1, got '58%'` or `No model-feed manifest was found in the page`.
+1. Open the failure issue. Errors name what broke, for example `models[12] ('gpt-x'): omniscienceBreakdown.accuracy must be a number from 0 to 1, got '58%'` or `The JSON API failed (…) and so did the legacy page feed (…)`.
 2. Download the `aa-snapshot-…` artifact from the failed run and unzip it.
 3. Reproduce the failure locally, without contacting AA:
    ```bash
@@ -89,8 +89,8 @@ To preview the site, serve the folder (for example `python -m http.server`) and 
 
 ## About the data source
 
-There is no official free API for these results that this project knows of. The updater reads the same files AA's own page loads in the browser: the page ships the feed's decryption key to every visitor, and the updater decrypts the feed the same way the page does. That makes it a reasonable personal tracker, but not an officially supported data source, so:
+There is no official free API for these results that this project knows of. The updater reads the same JSON file AA's own page loads in the browser (`/api/evaluations/omniscience/models`, since December 2026). If that fails, it tries the older layout, where the page shipped an encrypted feed and its key to every visitor. That makes it a reasonable personal tracker, but not an officially supported data source, so:
 
-- Keep the request rate low (it fetches two files, four times a day) and respect AA's terms of use; stop if AA asks.
-- Saved snapshots contain only what a browser downloads; the feed stays encrypted as served.
+- Keep the request rate low (it fetches one file, four times a day) and respect AA's terms of use; stop if AA asks.
+- Saved snapshots contain only what a browser downloads, exactly as served.
 - The most robust long-term fix is official access. AA offers paid [data access](https://artificialanalysis.ai/data-access) (API and CSV); its listed metrics do not currently mention AA-Omniscience, so ask AA whether it can be included.
