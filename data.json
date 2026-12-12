@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-09T06:44:14.425910Z",
-  "modelCount": 33,
+  "updatedAt": "2026-12-12T08:13:08.450139Z",
+  "modelCount": 34,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -62,23 +62,6 @@
       "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
     },
     {
-      "model": "GPT-6.2 Astra (max)",
-      "releaseKey": "gpt-6-2-astra",
-      "creatorSlug": "openai",
-      "reasoningRank": 60,
-      "releaseDate": "2026-11-17",
-      "chartDefaultSelected": true,
-      "detailsUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-      "correct": 68.57,
-      "incorrect": 18.57,
-      "partialAbstain": 12.87,
-      "accuracy": 68.57,
-      "omniscienceIndex": 50,
-      "hallucinationRate": 59.07,
-      "standardPercent": 75.0,
-      "profile": "Strong knowledge, with meaningful hallucination risk on misses."
-    },
-    {
       "model": "Claude Opus 5.5 (max)",
       "releaseKey": "claude-opus-5-5",
       "creatorSlug": "anthropic",
@@ -128,6 +111,23 @@
       "hallucinationRate": 4.26,
       "standardPercent": 73.05,
       "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
+    },
+    {
+      "model": "GPT-6.3 Astra (persistent)",
+      "releaseKey": "gpt-6-3-astra",
+      "creatorSlug": "openai",
+      "reasoningRank": 70,
+      "releaseDate": "2026-12-11",
+      "chartDefaultSelected": false,
+      "detailsUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
+      "correct": 66.23,
+      "incorrect": 22.4,
+      "partialAbstain": 11.37,
+      "accuracy": 66.23,
+      "omniscienceIndex": 43.83,
+      "hallucinationRate": 66.34,
+      "standardPercent": 71.92,
+      "profile": "High raw knowledge, but aggressive guessing raises hallucination risk."
     },
     {
       "model": "GPT-6.2 Sol (max)",
@@ -247,6 +247,23 @@
       "hallucinationRate": 34.5,
       "standardPercent": 64.78,
       "profile": "Well calibrated: solid knowledge and relatively honest abstention."
+    },
+    {
+      "model": "Nex N3-Flash-Preview (max)",
+      "releaseKey": "nex-n3-flash-preview",
+      "creatorSlug": "mosi-ai",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-11",
+      "chartDefaultSelected": false,
+      "detailsUrl": "https://artificialanalysis.ai/models/nex-n3-flash-preview",
+      "correct": 52.4,
+      "incorrect": 22.9,
+      "partialAbstain": 24.7,
+      "accuracy": 52.4,
+      "omniscienceIndex": 29.5,
+      "hallucinationRate": 48.11,
+      "standardPercent": 64.75,
+      "profile": "Strong knowledge, with meaningful hallucination risk on misses."
     },
     {
       "model": "Qwen4 Max",
