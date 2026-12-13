@@ -1,6 +1,6 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-12T08:13:08.450139Z",
+  "updatedAt": "2026-12-13T19:04:12.959522Z",
   "modelCount": 34,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
@@ -251,7 +251,7 @@
     {
       "model": "Nex N3-Flash-Preview (max)",
       "releaseKey": "nex-n3-flash-preview",
-      "creatorSlug": "mosi-ai",
+      "creatorSlug": "sii",
       "reasoningRank": 60,
       "releaseDate": "2026-12-11",
       "chartDefaultSelected": false,
