@@ -1,6 +1,6 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-13T19:04:12.959522Z",
+  "updatedAt": "2026-12-16T04:44:52.121696Z",
   "modelCount": 34,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
@@ -436,23 +436,6 @@
       "profile": "Positive reliability, but mistakes remain frequent when uncertain."
     },
     {
-      "model": "DeepSeek V4.1 Flash 1017 (max)",
-      "releaseKey": "deepseek-v4-1-flash-1017",
-      "creatorSlug": "deepseek",
-      "reasoningRank": 60,
-      "releaseDate": "2026-10-17",
-      "chartDefaultSelected": true,
-      "detailsUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-      "correct": 39.6,
-      "incorrect": 38.7,
-      "partialAbstain": 21.7,
-      "accuracy": 39.6,
-      "omniscienceIndex": 0.9,
-      "hallucinationRate": 64.07,
-      "standardPercent": 50.45,
-      "profile": "Positive reliability, but mistakes remain frequent when uncertain."
-    },
-    {
       "model": "GLM-5.3-Flash (max)",
       "releaseKey": "glm-5-3-flash",
       "creatorSlug": "zai",
@@ -468,6 +451,23 @@
       "hallucinationRate": 38.35,
       "standardPercent": 50.33,
       "profile": "Positive reliability, but mistakes remain frequent when uncertain."
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214 (max)",
+      "releaseKey": "deepseek-v4-1-flash",
+      "creatorSlug": "deepseek",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-14",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "correct": 38.77,
+      "incorrect": 39.3,
+      "partialAbstain": 21.93,
+      "accuracy": 38.77,
+      "omniscienceIndex": -0.53,
+      "hallucinationRate": 64.18,
+      "standardPercent": 49.73,
+      "profile": "Negative reliability: more confidently wrong answers than correct answers."
     },
     {
       "model": "Inkling (xhigh)",
