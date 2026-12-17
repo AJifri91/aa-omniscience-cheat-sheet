@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-16T04:44:52.121696Z",
-  "modelCount": 34,
+  "updatedAt": "2026-12-17T20:33:43.843201Z",
+  "modelCount": 35,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -400,6 +400,23 @@
       "hallucinationRate": 34.23,
       "standardPercent": 56.15,
       "profile": "Conservative and well calibrated, though factual coverage is more limited."
+    },
+    {
+      "model": "Mistral 5 Flash (max)",
+      "releaseKey": "mistral-5-0-flash",
+      "creatorSlug": "mistral",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-17",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+      "correct": 36.73,
+      "incorrect": 28.53,
+      "partialAbstain": 34.73,
+      "accuracy": 36.73,
+      "omniscienceIndex": 8.2,
+      "hallucinationRate": 45.1,
+      "standardPercent": 54.1,
+      "profile": "Positive reliability, but mistakes remain frequent when uncertain."
     },
     {
       "model": "GLM-5.3 (max)",
