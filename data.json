@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-17T20:33:43.843201Z",
-  "modelCount": 35,
+  "updatedAt": "2026-12-18T20:30:53.696394Z",
+  "modelCount": 36,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -79,12 +79,29 @@
       "profile": "Strong knowledge, with meaningful hallucination risk on misses."
     },
     {
+      "model": "Gemini Helium (xhigh)",
+      "releaseKey": "gemini-helium",
+      "creatorSlug": "google",
+      "reasoningRank": 50,
+      "releaseDate": "2026-12-18",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/gemini-helium",
+      "correct": 55.93,
+      "incorrect": 7.97,
+      "partialAbstain": 36.1,
+      "accuracy": 55.93,
+      "omniscienceIndex": 47.97,
+      "hallucinationRate": 18.08,
+      "standardPercent": 73.98,
+      "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
+    },
+    {
       "model": "Gemini 4 Hydrogen (xhigh)",
       "releaseKey": "gemini-4-hydrogen",
       "creatorSlug": "google",
       "reasoningRank": 50,
       "releaseDate": "2026-11-12",
-      "chartDefaultSelected": true,
+      "chartDefaultSelected": false,
       "detailsUrl": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
       "correct": 50.47,
       "incorrect": 4.2,
