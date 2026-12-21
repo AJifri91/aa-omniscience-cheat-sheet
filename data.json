@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-18T20:30:53.696394Z",
-  "modelCount": 36,
+  "updatedAt": "2026-12-21T23:00:32.029189Z",
+  "modelCount": 37,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -10,6 +10,23 @@
     "familyReplacement": "Newest eligible AA release date per creator and product line"
   },
   "models": [
+    {
+      "model": "Claude Opus 5.6 (max)",
+      "releaseKey": "claude-opus-5-6",
+      "creatorSlug": "anthropic",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-21",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "correct": 76.2,
+      "incorrect": 7.37,
+      "partialAbstain": 16.43,
+      "accuracy": 76.2,
+      "omniscienceIndex": 68.83,
+      "hallucinationRate": 30.95,
+      "standardPercent": 84.42,
+      "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
+    },
     {
       "model": "Claude Fable 5.2 (max)",
       "releaseKey": "claude-fable-5-2",
@@ -26,6 +43,23 @@
       "hallucinationRate": 59.27,
       "standardPercent": 83.38,
       "profile": "Strong knowledge, with meaningful hallucination risk on misses."
+    },
+    {
+      "model": "Claude Sonnet 5.6 (max)",
+      "releaseKey": "claude-sonnet-5-6",
+      "creatorSlug": "anthropic",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-21",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "correct": 71.6,
+      "incorrect": 9.83,
+      "partialAbstain": 18.57,
+      "accuracy": 71.6,
+      "omniscienceIndex": 61.77,
+      "hallucinationRate": 34.62,
+      "standardPercent": 80.88,
+      "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
     },
     {
       "model": "Gemini 4 Neon (xhigh)",
@@ -60,23 +94,6 @@
       "hallucinationRate": 11.42,
       "standardPercent": 76.75,
       "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
-    },
-    {
-      "model": "Claude Opus 5.5 (max)",
-      "releaseKey": "claude-opus-5-5",
-      "creatorSlug": "anthropic",
-      "reasoningRank": 60,
-      "releaseDate": "2026-09-22",
-      "chartDefaultSelected": true,
-      "detailsUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
-      "correct": 65.5,
-      "incorrect": 17.37,
-      "partialAbstain": 17.13,
-      "accuracy": 65.5,
-      "omniscienceIndex": 48.13,
-      "hallucinationRate": 50.34,
-      "standardPercent": 74.07,
-      "profile": "Strong knowledge, with meaningful hallucination risk on misses."
     },
     {
       "model": "Gemini Helium (xhigh)",
@@ -213,23 +230,6 @@
       "hallucinationRate": 17.56,
       "standardPercent": 65.3,
       "profile": "Well calibrated: solid knowledge and relatively honest abstention."
-    },
-    {
-      "model": "Claude Sonnet 5.5 (max)",
-      "releaseKey": "claude-sonnet-5-5",
-      "creatorSlug": "anthropic",
-      "reasoningRank": 60,
-      "releaseDate": "2026-09-28",
-      "chartDefaultSelected": true,
-      "detailsUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-      "correct": 51.47,
-      "incorrect": 21.0,
-      "partialAbstain": 27.53,
-      "accuracy": 51.47,
-      "omniscienceIndex": 30.47,
-      "hallucinationRate": 43.27,
-      "standardPercent": 65.23,
-      "profile": "Strong knowledge, with meaningful hallucination risk on misses."
     },
     {
       "model": "Kimi K3.1 Pro",
@@ -467,6 +467,23 @@
       "omniscienceIndex": 5.4,
       "hallucinationRate": 89.07,
       "standardPercent": 52.7,
+      "profile": "Positive reliability, but mistakes remain frequent when uncertain."
+    },
+    {
+      "model": "SubQ Savant 1.5",
+      "releaseKey": "subq-savant-1-5",
+      "creatorSlug": "subquadratic",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-21",
+      "chartDefaultSelected": false,
+      "detailsUrl": "https://artificialanalysis.ai/models/subq-savant-1-5",
+      "correct": 39.77,
+      "incorrect": 38.4,
+      "partialAbstain": 21.83,
+      "accuracy": 39.77,
+      "omniscienceIndex": 1.37,
+      "hallucinationRate": 63.75,
+      "standardPercent": 50.68,
       "profile": "Positive reliability, but mistakes remain frequent when uncertain."
     },
     {
