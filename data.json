@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-21T23:00:32.029189Z",
-  "modelCount": 37,
+  "updatedAt": "2026-12-22T11:36:00.688267Z",
+  "modelCount": 38,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -232,7 +232,7 @@
       "profile": "Well calibrated: solid knowledge and relatively honest abstention."
     },
     {
-      "model": "Kimi K3.1 Pro",
+      "model": "Kimi K3.1 Pro (max)",
       "releaseKey": "kimi-k3-1-pro",
       "creatorSlug": "kimi",
       "reasoningRank": 60,
@@ -402,6 +402,23 @@
       "profile": "Positive reliability, but mistakes remain frequent when uncertain."
     },
     {
+      "model": "Kimi K3.2 Flash",
+      "releaseKey": "kimi-k3-2-flash",
+      "creatorSlug": "kimi",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-21",
+      "chartDefaultSelected": false,
+      "detailsUrl": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+      "correct": 35.8,
+      "incorrect": 19.77,
+      "partialAbstain": 44.43,
+      "accuracy": 35.8,
+      "omniscienceIndex": 16.03,
+      "hallucinationRate": 30.79,
+      "standardPercent": 58.02,
+      "profile": "Conservative and well calibrated, though factual coverage is more limited."
+    },
+    {
       "model": "Claude Haiku 5.5 (max)",
       "releaseKey": "claude-haiku-5-5",
       "creatorSlug": "anthropic",
@@ -456,7 +473,7 @@
       "model": "Tencent Hy4",
       "releaseKey": "tencent-hy4",
       "creatorSlug": "tencent",
-      "reasoningRank": 0,
+      "reasoningRank": 40,
       "releaseDate": "2026-11-03",
       "chartDefaultSelected": true,
       "detailsUrl": "https://artificialanalysis.ai/models/tencent-hy4",
