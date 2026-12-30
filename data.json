@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-29T12:32:06.087518Z",
-  "modelCount": 38,
+  "updatedAt": "2026-12-30T22:04:46.645314Z",
+  "modelCount": 39,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
     "accuracyBasis": "Artificial Analysis whole-percent display (round half up)",
@@ -417,6 +417,23 @@
       "hallucinationRate": 30.79,
       "standardPercent": 58.02,
       "profile": "Conservative and well calibrated, though factual coverage is more limited."
+    },
+    {
+      "model": "Xing4.1-flash",
+      "releaseKey": "xing4-1-flash",
+      "creatorSlug": "china-telecom-ai",
+      "reasoningRank": 0,
+      "releaseDate": "2026-12-30",
+      "chartDefaultSelected": false,
+      "detailsUrl": "https://artificialanalysis.ai/models/xing4-1-flash",
+      "correct": 40.97,
+      "incorrect": 26.77,
+      "partialAbstain": 32.27,
+      "accuracy": 40.97,
+      "omniscienceIndex": 14.2,
+      "hallucinationRate": 45.34,
+      "standardPercent": 57.1,
+      "profile": "Positive reliability, but mistakes remain frequent when uncertain."
     },
     {
       "model": "Claude Haiku 5.5 (max)",

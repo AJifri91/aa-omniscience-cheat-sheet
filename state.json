@@ -35,7 +35,8 @@
     "step-5",
     "subq-savant-1-5",
     "tencent-hy4",
-    "tencent-hy4-flash"
+    "tencent-hy4-flash",
+    "xing4-1-flash"
   ],
   "seenBenchmarkReleases": [
     "a-x-k2",
@@ -489,7 +490,8 @@
     "tiny-aya-global",
     "tri-21b-think-preview",
     "tri-21b-think-v0-5",
-    "trinity-large-thinking"
+    "trinity-large-thinking",
+    "xing4-1-flash"
   ],
   "trackedNewReleases": [
     "agnes-2-5-pro-theta",
@@ -569,6 +571,7 @@
     "step-5",
     "subq-savant-1-5",
     "tencent-hy4",
-    "tencent-hy4-flash"
+    "tencent-hy4-flash",
+    "xing4-1-flash"
   ]
 }
