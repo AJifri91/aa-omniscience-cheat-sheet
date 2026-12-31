@@ -1,6 +1,6 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-30T22:04:46.645314Z",
+  "updatedAt": "2026-12-31T21:51:54.693199Z",
   "modelCount": 39,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
@@ -147,6 +147,23 @@
       "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
     },
     {
+      "model": "Grok 5 (max)",
+      "releaseKey": "grok-5",
+      "creatorSlug": "xai",
+      "reasoningRank": 60,
+      "releaseDate": "2026-12-31",
+      "chartDefaultSelected": true,
+      "detailsUrl": "https://artificialanalysis.ai/models/grok-5",
+      "correct": 48.5,
+      "incorrect": 3.17,
+      "partialAbstain": 48.33,
+      "accuracy": 48.5,
+      "omniscienceIndex": 45.33,
+      "hallucinationRate": 6.15,
+      "standardPercent": 72.67,
+      "profile": "Frontier reliability: high knowledge with comparatively controlled guessing."
+    },
+    {
       "model": "GPT-6.3 Astra (persistent)",
       "releaseKey": "gpt-6-3-astra",
       "creatorSlug": "openai",
@@ -195,23 +212,6 @@
       "omniscienceIndex": 32.13,
       "hallucinationRate": 36.1,
       "standardPercent": 66.07,
-      "profile": "Well calibrated: solid knowledge and relatively honest abstention."
-    },
-    {
-      "model": "Grok 4.7 (xhigh)",
-      "releaseKey": "grok-4-7",
-      "creatorSlug": "xai",
-      "reasoningRank": 50,
-      "releaseDate": "2026-09-21",
-      "chartDefaultSelected": true,
-      "detailsUrl": "https://artificialanalysis.ai/models/grok-4-7",
-      "correct": 42.7,
-      "incorrect": 11.47,
-      "partialAbstain": 45.83,
-      "accuracy": 42.7,
-      "omniscienceIndex": 31.23,
-      "hallucinationRate": 20.01,
-      "standardPercent": 65.62,
       "profile": "Well calibrated: solid knowledge and relatively honest abstention."
     },
     {
