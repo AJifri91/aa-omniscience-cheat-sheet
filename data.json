@@ -1,6 +1,6 @@
 {
   "source": "https://artificialanalysis.ai/evaluations/omniscience",
-  "updatedAt": "2026-12-31T21:51:54.693199Z",
+  "updatedAt": "2027-01-01T02:44:00.412346Z",
   "modelCount": 39,
   "admissionPolicy": {
     "newModelMinimumAccuracy": 35,
@@ -419,7 +419,7 @@
       "profile": "Conservative and well calibrated, though factual coverage is more limited."
     },
     {
-      "model": "Xing4.1-flash",
+      "model": "Xing4.1-Flash",
       "releaseKey": "xing4-1-flash",
       "creatorSlug": "china-telecom-ai",
       "reasoningRank": 0,
